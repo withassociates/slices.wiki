@@ -2,7 +2,7 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 
 ## Creating Set Pages
 
-Check out the new [guide to creating set](https://github.com/withassociates/slices/wiki/Creating-Sets).
+Check out the new [guide to creating sets](https://github.com/withassociates/slices/wiki/Creating-Sets).
 
 ## v2.0 (Englefield) Migration Notes
 

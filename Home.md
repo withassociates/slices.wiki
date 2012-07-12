@@ -1,6 +1,6 @@
 See [Issues](https://github.com/withassociates/slices/issues) for an overview of what’s planned and in-the-works for Slices.
 
-## Creating Set Pages
+## Creating Sets
 
 Check out the new [guide to creating sets](https://github.com/withassociates/slices/wiki/Creating-Sets).
 

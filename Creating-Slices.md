@@ -1,26 +1,20 @@
-You can use the generator to make new slices. The command takes the form:
+The quickest way to create a slice is to use the generator. In this example
+we're going to create a slice called 'title_body' with a title and body fields.
 
-```shell
-rails g slice slice_name field_name:field_type
-```
+    $ rails generate slice title_body title:string body:text
 
-**Example:** A simple slice with one text field:
+The syntax is field_name:field_type.
 
-```shell
-rails g slice simple text:text
-```
+#### Slice Field Types
 
-**Example:** A complex slice with multiple fields:
+    Field Type   | Best for               | HTML Control
+    string       | Single lines of text   | Text input
+    text         | Multiple lines of text | Textarea
+    boolean      | Settings               | Checkbox input
+    date         | Dates                  | Date input
+    datetime     | Times                  | Datetime input
+    attachments  | Files and images       | Attachment composer
 
-```shell
-rails g slice complex title:string images:attachments featured_at:date_time confirmed:boolean description:text
-```
+An example of a complicated slice:
 
-The available field types are:
-
-* **string:** short text
-* **text:** longer text
-* **attachments:** images or other files
-* **date:** date
-* **date_time:** date and time
-* **boolean:** yes/no values
+    $ rails g slice carousel title:string gallery:attachments link:page

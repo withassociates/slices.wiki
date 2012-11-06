@@ -1,25 +1,28 @@
-Start by creating a set slice using the generator:
+1. Create a set slice:
 
-```shell
-$ rails generate slice post_set
-```
+   ```shell
+   rails g slice post_set
+   ```
 
-Then create your set page:
+2. Create the placeholder slice (skip this step if it already exists):
 
-```ruby
-$ rails console
-> SetPage.create(:name => 'Blog', :path => '/blog', :layout => 'default', :parent => Page.home)
-```
+   ```shell
+   mkdir -p app/slices/placeholder/templates && \
+   echo "require File.join Slices.gem_path, 'app', 'models', 'placeholder_slice'" > app/slices/placeholder/placeholder_slice.rb && \
+   echo "<li><em>The content for each entry will be rendered here.</em></li>" > app/slices/placeholder/templates/placeholder.hbs
+   ```
 
-If the page you’d like to make the home of your set already exists, you can convert it into a set page"
+3. Restart the app server, and start creating entries.
 
-```ruby
-$ rails console
-> Page.find_by_path('/blog').update_attributes(:_type => 'SetPage')
-```
+4. Create a page in the CMS, convert it to a set page:
 
-Now’s a good time to restart the app server.
+   ```shell
+   rails runner "Page.find_by_path('/blog').update_attributes(:_type => SetPage)"
+   ```
 
-Restarted? Good, so check the sitemap and you’ll see your page, but you won’t yet see the "Index Template" and "Entry Template" virtual pages. To create these, click on your page and add your new "Post Set" slice to the page. Save and go back to the sitemap.
+   **NOTE:** Replace `'/blog'` with the path of your set page.
 
-Now you have "Index Template" and "Entry Template", click on "Entry Template" and add to it the "Placeholder" slice. This determines where the content appears when you view individual posts (or, more generally, entries within a set).
+5. Edit the index template, add your Post Set slice to the appropriate container.
+
+6. Edit the entry template, add the Placeholder slice to the appropriate container(s). 
+

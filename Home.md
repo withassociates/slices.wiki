@@ -5,4 +5,5 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Creating Slices](https://github.com/withassociates/slices/wiki/Creating-Slices)
 * [Creating Sets](https://github.com/withassociates/slices/wiki/Creating-Sets)
 * [Using the TextField Helper](https://github.com/withassociates/slices/wiki/Using-The-TextField-Helper)
+* [Using the TokenField Helper](https://github.com/withassociates/slices/wiki/Using-the-TokenField-Helper)
 * [Using a Radio Field](https://github.com/withassociates/slices/wiki/Using-a-Radio-Field)

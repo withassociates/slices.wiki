@@ -7,3 +7,4 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Using the TextField Helper](https://github.com/withassociates/slices/wiki/Using-The-TextField-Helper)
 * [Using the TokenField Helper](https://github.com/withassociates/slices/wiki/Using-the-TokenField-Helper)
 * [Using a Radio Field](https://github.com/withassociates/slices/wiki/Using-a-Radio-Field)
+* [Customising the NavBar](https://github.com/withassociates/slices/wiki/Customising-the-Navbar)

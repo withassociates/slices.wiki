@@ -13,3 +13,7 @@ Enter into the rails console and create a new snippet:
 #### Using a snippet in a layout
 
     <%= t('my_snippet') %>
+
+or `if_t` will render nothing if the snippet doesn't exist
+
+    <%= if_t('my_snippet') %>

@@ -8,6 +8,7 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Using the TokenField Helper](https://github.com/withassociates/slices/wiki/Using-the-TokenField-Helper)
 * [Using the DateField Helper](https://github.com/withassociates/slices/wiki/Using-the-DateField-Helper)
 * [Using a Radio Field](https://github.com/withassociates/slices/wiki/Using-a-Radio-Field)
+* [Using the Composer Helper](https://github.com/withassociates/slices/wiki/Using-the-Composer-Helper)
 * [Customising the Navbar](https://github.com/withassociates/slices/wiki/Customising-the-Navbar)
 * [Using Multi Site Mode](https://github.com/withassociates/slices/wiki/Using-Multi-Site-Mode)
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)

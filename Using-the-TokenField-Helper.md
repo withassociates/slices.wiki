@@ -16,6 +16,8 @@ end
 
 If you'd like to provide pre-defined options for the user, you’ll need to expose those on your model and then tell your tokenField where to look.
 
+*NB: Token field only knows how to deal with arrays of simple strings. Be sure to map your options into strings that can be converted back into the appropriate type server-side.*
+
 ```ruby
 class MyPage < Page
   field :categories, :type => Array

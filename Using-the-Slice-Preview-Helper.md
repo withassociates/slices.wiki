@@ -3,7 +3,7 @@ To change the text that is displayed when this slice is minimised, use the
 
 The method is scoped to the slice so you can easily access any contained elements.
 
-e.g. `app/slices/example/templates/example_slice.hbs`:
+e.g. `app/slices/example/templates/example.hbs`:
 
 ```html
 <li>

@@ -10,6 +10,7 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Using a Radio Field](https://github.com/withassociates/slices/wiki/Using-a-Radio-Field)
 * [Using the Composer Helper](https://github.com/withassociates/slices/wiki/Using-the-Composer-Helper)
 * [Using the Slice Preview Helper](https://github.com/withassociates/slices/wiki/Using-the-Slice-Preview-Helper)
+* [Using the Internal Link Field Helper](https://github.com/withassociates/slices/wiki/Using-the-Internal-Link-Field-Helper)
 * [Customising the Navbar](https://github.com/withassociates/slices/wiki/Customising-the-Navbar)
 * [Using Multi Site Mode](https://github.com/withassociates/slices/wiki/Using-Multi-Site-Mode)
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)

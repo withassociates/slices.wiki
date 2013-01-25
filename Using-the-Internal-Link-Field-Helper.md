@@ -9,7 +9,8 @@ e.g. `app/slices/example/templates/example.hbs`:
     type="text"
     id="slices-{{id}}-url"
     value="{{url}}"
-    data-store="/pages/search/{{query}}"
+    data-plugin="livefield"
+    data-store="/admin/pages/search.json?query=:query"
     data-template="#livefield-result-template"
   >
 </li>

@@ -11,7 +11,6 @@ click "Actions > Create Buck..."
 
 Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Edit CORS Configuration"
 Past the following XML into the text area
-
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -31,7 +30,6 @@ Make a note of the Access Key Id and Secret Access Key.
 Now we'll grant the user permissions to upload assets to the buck. Click the `with-project-docs` user in the table,
 then click the "Permissions" tab, then "Attach User Polity > Custom Policy > Select" and then paste the following
 into the textarea, and apply the policy.
-
     ```json
     {
       "Statement": [

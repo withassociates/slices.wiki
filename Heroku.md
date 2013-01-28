@@ -53,13 +53,11 @@ into the textarea, and apply the policy.
 Install and configure the [Heroku Toolbelt](https://toolbelt.heroku.com)
 
 Create the app on Heroku
-
     ```bash
     $ heroku create
     ```
 
 Rename the app
-
     ```bash
     $ heroku apps:rename project-docs
     ```
@@ -67,12 +65,10 @@ Rename the app
 ## Mongo
 
 Add a mongo database, in this example we're going to use MongoHQ
-
     ```bash
     $ heroku addons:add mongohq:sandbox
     ```
 We need to add this to the `mongoid.yml` configutation file
-
     ```yml
     production:
       uri: <%= ENV['MONGOHQ_URL'] %>
@@ -82,7 +78,6 @@ We need to add this to the `mongoid.yml` configutation file
 
 To configure Paperclip to use S3 we need to update the production configutaiton and
 add the fog gem.  Add the following to the `Gemfile`
-
     ```ruby
     gem 'fog'
     ```
@@ -91,7 +86,6 @@ Next we need to update the production config to use set Paperclip to use Fog and
 Rails to serve assets from the AWS bucket.
 
 add the following to `config/environments/production.rb`
-
     ```ruby
     # Serve assets from S3 bucket
     config.action_controller.asset_host = "//#{ENV['AWS_BUCKET']}.s3.amazonaws.com"
@@ -110,7 +104,6 @@ add the following to `config/environments/production.rb`
     ```
 
 Now we need to add the AWS configuration to Heroku
-
     ```bash
     heroku config:add AWS_ACCESS_KEY_ID='your_key'
     heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
@@ -121,7 +114,6 @@ Now we need to add the AWS configuration to Heroku
 
 We're going to use [Asset Sync](https://github.com/rumblelabs/asset_sync) to the output
 of the Rails Asset Pipeline to AWS. So add the `asset_sync` gem to the `:assets` group
-
     ```ruby
     group :assets do
       gem 'asset_sync'
@@ -129,7 +121,6 @@ of the Rails Asset Pipeline to AWS. So add the `asset_sync` gem to the `:assets`
     ```
 
 Next configure asset sync with environmental variables
-
     ```bash
     $ heroku config:add FOG_DIRECTORY=with-project-docs
     $ heroku config:add FOG_PROVIDER=AWS
@@ -146,19 +137,16 @@ We need to specify an application server for Heroku to run the app. Here we're
 going to use [Puma](http://puma.io) with upto 4 threads
 
 Create a `Profile` with the following
-
     ```yaml
     web: bundle exec puma -t 1:4 -b tcp://0.0.0.0:$PORT
     ```
 
 Add the following to `Gemfile`
-
     ```ruby
     gem 'puma'
     ```
 
 then run
-
     ```bash
     $ bundle install
     ```
@@ -170,7 +158,6 @@ Github x-oauth-basic@github.com/withassociates/slices.git
 ## Deploy
 
 Deploy the app
-
     ```bash
     $ git push heroku master
     ```

@@ -9,7 +9,7 @@ We'll need a single bucket to store the assets for the application. To create a
 buck visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1)
 click "Actions > Create Buck..."
 
-Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Edit CORS Configuration"
+Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Add CORS Configuration"
 Past the following XML into the text area
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>

@@ -153,7 +153,9 @@ then run
 
 ## Slices
 
-Github x-oauth-basic@github.com/withassociates/slices.git
+While Slices resides in a private repo on GitHub, access is provided via an OAuth token. One per app, please.
+
+Follow [this guide](https://gist.github.com/masonforest/4048732) to generate your token and add it to the Gemfile.
 
 ## Deploy
 

@@ -159,7 +159,14 @@ Follow [this guide](https://gist.github.com/masonforest/4048732) to generate you
 
 ## Deploy
 
-Deploy the app
-    ```bash
-    $ git push heroku master
-    ```
+Deploy the app:
+
+```bash
+$ git push heroku master
+```
+
+Seed the starting data:
+
+```bash
+$ heroku run rake slices:seed
+```

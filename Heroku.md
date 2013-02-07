@@ -54,12 +54,7 @@ Install and configure the [Heroku Toolbelt](https://toolbelt.heroku.com)
 
 Create the app on Heroku
     ```bash
-    $ heroku create
-    ```
-
-Rename the app
-    ```bash
-    $ heroku apps:rename project-docs
+    $ heroku create project-docs
     ```
 
 ## Mongo
@@ -122,8 +117,8 @@ of the Rails Asset Pipeline to AWS. So add the `asset_sync` gem to the `:assets`
 
 Next configure asset sync with environmental variables
     ```bash
-    $ heroku config:add FOG_DIRECTORY=with-project-docs
-    $ heroku config:add FOG_PROVIDER=AWS
+    $ heroku config:add FOG_DIRECTORY='with-project-docs'
+    $ heroku config:add FOG_PROVIDER='AWS'
     ```
 
 Enable config vars to be available during compliation [user-env-compile](https://devcenter.heroku.com/articles/labs-user-env-compile)

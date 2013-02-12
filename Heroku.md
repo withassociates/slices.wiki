@@ -34,7 +34,6 @@ into the textarea, and apply the policy.
     {
       "Statement": [
         {
-          "Sid": "Stmt1359384560245",
           "Action": [
             "s3:*"
           ],

@@ -27,7 +27,7 @@ Past the following XML into the text area
 Next we'll need to create a user, visit the [IAM Management Console](https://console.aws.amazon.com/iam/home?#s=Users)
 Make a note of the Access Key Id and Secret Access Key.
 
-Now we'll grant the user permissions to upload assets to the buck. Click the `with-project-docs` user in the table,
+Now we'll grant the user permissions to upload assets to the bucket. Click the `with-project-docs` user in the table,
 then click the "Permissions" tab, then "Attach User Polity > Custom Policy > Select" and then paste the following
 into the textarea, and apply the policy.
     ```json

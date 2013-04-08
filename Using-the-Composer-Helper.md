@@ -57,3 +57,20 @@ slice.steps # =>
   }
 ]
 ```
+
+For more complex content, you can use embedded documents:
+
+```ruby
+  class Ingredient
+    include Mongoid::Document
+    field :name
+    field :amount
+
+    def in_season?
+      # ...
+    end
+
+    embedded_in :slice, :class_name => 'RecipeSlice'
+  end
+  embeds_many :ingredients, :class_name => 'RecipeSlice::Ingredient'
+```

@@ -3,7 +3,7 @@
 In the rails console:
 
 ```ruby
-s = Site.where(domains: 'shoreditchhouse.com').first
+s = Site.find_by_domain('shoreditchhouse.com')
 s.redirects = false
 s.domains << 'localhost'
 s.save

@@ -17,9 +17,17 @@ In the rails console:
 Site.within_domain 'shoreditchhouse.com' do
   Snippet.create(key: 'en.my.cool.key', value: 'cool')
 end
+
 # or...
+
 s = Site.find_by_domain('shoreditchhouse.com')
 s.within_context do
   Snippet.create!(key: 'en.my.cool.key', value: 'cool')
 end
+
+# or...
+
+Site.current = Site.find_by_domain('shoreditchhouse.com')
+Snippet.create!(key: 'en.my.cool.key', value: 'cool')
+Site.current = nil
 ```

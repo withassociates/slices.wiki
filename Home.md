@@ -16,6 +16,7 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Using Multi Site Mode](https://github.com/withassociates/slices/wiki/Using-Multi-Site-Mode)
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)
 * [Running a slices app on Heroku](https://github.com/withassociates/slices/wiki/Heroku)
+* [Testing Emails in Development](https://github.com/withassociates/slices/wiki/Testing-Emails-in-Development)
 
 ## Migration Guides
 * [Slices v1 to v2 Migration Notes](https://github.com/withassociates/slices/wiki/v2.0-Migration-Notes)

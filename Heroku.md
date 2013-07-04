@@ -6,7 +6,7 @@ Heroku app
 ## AWS
 
 We'll need a single bucket to store the assets for the application. To create a
-buck visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1)
+bucket visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1)
 click "Actions > Create Bucket..."
 
 Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Add CORS Configuration"

@@ -7,10 +7,10 @@ Heroku app
 
 We'll need a single bucket to store the assets for the application. To create a
 buck visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1)
-click "Actions > Create Buck..."
+click "Actions > Create Bucket..."
 
 Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Add CORS Configuration"
-Past the following XML into the text area
+Paste the following XML into the text area
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -28,7 +28,7 @@ Next we'll need to create a user, visit the [IAM Management Console](https://con
 Make a note of the Access Key Id and Secret Access Key.
 
 Now we'll grant the user permissions to upload assets to the bucket. Click the `with-project-docs` user in the table,
-then click the "Permissions" tab, then "Attach User Polity > Custom Policy > Select" and then paste the following
+then click the "Permissions" tab, then "Attach User Policy > Custom Policy > Select" and then paste the following
 into the textarea, and apply the policy.
     ```json
     {

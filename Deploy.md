@@ -51,7 +51,7 @@ rake apply CLIENT=public-01.soho.withassociates.uk0.bigv.io
 
 Currently there's a bug in the apply script in that it doesn't reload the webserver's config. So for now you'll need to ssh onto the vm and run the following
 
-``bash
+```bash
 ssh public-01.soho.withassociates.uk0.bigv.io
 sudo killall nginx; sleep 1; sudo service nginx start
 ```
@@ -60,18 +60,17 @@ Now the app is configured on the rm.
 
 Step 2: DNS
 
-If the site needs a staging domain we need to add this to the With Associates domain.
+If the site needs a staging domain we need to add this to the With Associates domain. The DNS server is [TinyDNS](http://tinydns.org), and here's a [record builder](http://anders.com/projects/sysadmin/djbdnsRecordBuilder/)
 
-Checkout the `Bytemark_DNS` repo at `ssh://lorne.config/git/Bytemark_DNS.git`
-
-Next we need to add the following to `data/staging.withassociates`
+Checkout the `Bytemark_DNS` repo at `ssh://lorne.config/git/Bytemark_DNS.git`. Next we need to add the following to `data/staging.withassociates`
 
 ```tinydns
 Ccafe-boheme.staging.withassociates.com:public-01.soho.withassociates.uk0.bigv.io:300
 ```
 
-The DNS server is [TinyDNS](http://tinydns.org), and here's a [record builder](http://anders.com/projects/sysadmin/djbdnsRecordBuilder/)
+* `C` means CNAME, the vm hostname is easier to remember then the ip address
+* `cafe-boheme.staging.withassociates.com* the domain
+* `public-01.soho.withassociates.uk0.bigv.io` the vm hostname
+* `300` TTL in seconds, having a low TTL makes it easier to move the staging site
 
-
-
-
+Step 3: Capistrano

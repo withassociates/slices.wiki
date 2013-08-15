@@ -299,3 +299,8 @@ bundle exec rake slices:seed RAILS_ENV=production
 ```
 
 Now the app is ready 🎡.
+
+# Step 4: ☕
+
+What better way to wait for client feedback that sharing a round of hot drinks with your fellow sys admins.
+

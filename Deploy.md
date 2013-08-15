@@ -141,11 +141,11 @@ cap deploy:setup deploy
 
 If the deploy tasks runs successfully then commit the changes.
 
-The final step is the seed the database on the vm, which is done
+The final step is the seed the database on the vm,
 
 ```bash
 cap ssh:deploy
 bundle exec rake slices:seed RAILS_ENV=production
 ```
 
-Now the app should be ready.
+Now the app is ready :ferris_wheel:

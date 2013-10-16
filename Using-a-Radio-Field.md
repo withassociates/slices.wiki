@@ -1,7 +1,7 @@
 To use radio buttons, follow this formula...
 
-Let's say we've a field on the slice called 'color', this is how we'd
-structure the radio buttons:
+Let's say we've a field on the slice called 'color'.
+This is how we'd structure the radio buttons:
 
 ```html
 <ul id="slices-{{id}}-color" data-value="{{color}}">

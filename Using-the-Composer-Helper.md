@@ -11,16 +11,16 @@ end
 <li>
   <label for="slices-{{id}}-ingredients">Ingredients</label>
   {{#composer field="ingredients"}}
-    <input type="text" name="name" placeholder="Name (e.g. Cheese)..." value="{{name}}">
-    <input type="text" name="amount" placeholder="Amount (e.g. 10kg)..." value="{{amount}}">
+    <input type="text" name="name" placeholder="Name (e.g. Cheese)…" value="{{name}}">
+    <input type="text" name="amount" placeholder="Amount (e.g. 10kg)…" value="{{amount}}">
   {{/composer}}
 </li>
 <li>
   <label for="slices-{{id}}-steps">Steps</label>
   {{#composer field="steps"}}
-    <input type="text" name="title" placeholder="Title (e.g. Preparation)..." value="{{title}}">
-    <textarea type="text" name="instructions" placeholder="Instructions...">{{instructions}}</textarea>
-    <input type="text" name="time" placeholder="Time needed (e.g. 30mins)..." value="{{time}}">
+    <input type="text" name="title" placeholder="Title (e.g. Preparation)…" value="{{title}}">
+    <textarea type="text" name="instructions" placeholder="Instructions…">{{instructions}}</textarea>
+    <input type="text" name="time" placeholder="Time needed (e.g. 30mins)…" value="{{time}}">
   {{/composer}}
 </li>
 ```
@@ -47,12 +47,12 @@ slice.steps # =>
 [
   {
     :title => 'Grate Cheese',
-    :instructions => 'Grate the cheese into a bowl...',
+    :instructions => 'Grate the cheese into a bowl…',
     :time => '5 mins'
   },
   {
     :title => 'Cook Eggs',
-    :instructions => 'Crack eggs intro frying pan...',
+    :instructions => 'Crack eggs intro frying pan…',
     :time => '15 mins'
   }
 ]
@@ -67,7 +67,7 @@ For more complex content, you can use embedded documents:
     field :amount
 
     def in_season?
-      # ...
+      # …
     end
 
     embedded_in :slice, :class_name => 'RecipeSlice'

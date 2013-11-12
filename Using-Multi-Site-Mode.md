@@ -1,3 +1,6 @@
+**MULTI SITE MODE HAS BEEN REMOVED. DO NOT USE.**
+
+
 ## Testing a Site Locally
 
 In the rails console:

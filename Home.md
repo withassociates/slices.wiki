@@ -13,7 +13,6 @@ See [Issues](https://github.com/withassociates/slices/issues) for an overview of
 * [Using the Internal Link Field Helper](https://github.com/withassociates/slices/wiki/Using-the-Internal-Link-Field-Helper)
 * [Container Options](https://github.com/withassociates/slices/wiki/Container-Options)
 * [Customising the Navbar](https://github.com/withassociates/slices/wiki/Customising-the-Navbar)
-* [Using Multi Site Mode](https://github.com/withassociates/slices/wiki/Using-Multi-Site-Mode)
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)
 * [Testing Emails in Development](https://github.com/withassociates/slices/wiki/Testing-Emails-in-Development)
 * [Deploying a slices app to a VM](https://github.com/withassociates/slices/wiki/Deploy)

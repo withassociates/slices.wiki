@@ -1,7 +1,6 @@
-#### A basic slice
+#### A basic Slice
 
-The quickest way to create a slice is to use the generator. In this example
-we're going to create a slice called 'title_body' with a title and body fields.
+The quickest way to create a Slice is to use the generator. In this example we're going to create a Slice called 'title_body' with a title and body fields.
 
     $ rails generate slice title_body title:string body:text
 
@@ -17,6 +16,6 @@ The syntax is field_name:field_type.
     datetime     | Times                  | Datetime input
     attachments  | Files and images       | Attachment composer
 
-An example of a complicated slice:
+An example of a complicated Slice:
 
     $ rails g slice carousel title:string gallery:attachments link:page

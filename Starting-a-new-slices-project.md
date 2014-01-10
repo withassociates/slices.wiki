@@ -1,5 +1,8 @@
 ### Starting a new slices project
 
+Follow this [guide](https://github.com/withassociates/slices/wiki/Installation.md)
+first if you don't have MongoDB, ImageMagick and Ruby installed.
+
 We'll need to checkout the slices project, install the relevant gems using
 bundler and then use a Rails template to create the new project.
 

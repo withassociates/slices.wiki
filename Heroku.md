@@ -1,16 +1,12 @@
-## Heroku
-
-To run the app on Heroku we need to create an AWS bucket, Mongo database and a
-Heroku app
+To run the app on Heroku we need to create an AWS bucket, Mongo database and a Heroku app.
 
 ## AWS
 
-We'll need a single bucket to store the assets for the application. To create a
-bucket visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1)
-click "Actions > Create Bucket..."
+We'll need a single bucket to store the assets for the application. To create a bucket visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1) and click "Actions > Create Bucket..."
 
-Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Add CORS Configuration"
-Paste the following XML into the text area
+Next edit the CORS Configuration. Select the bucket then click "Properties > Permissions > Add CORS Configuration".
+
+Paste the following XML into the text area:
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -24,11 +20,9 @@ Paste the following XML into the text area
     </CORSConfiguration>
     ```
 
-Next we'll need to create a user, visit the [IAM Management Console](https://console.aws.amazon.com/iam/home?#s=Users)
-Make a note of the Access Key Id and Secret Access Key.
+Next we'll need to create a user by visiting the [IAM Management Console](https://console.aws.amazon.com/iam/home?#s=Users). Make a note of the Access Key ID and Secret Access Key.
 
-Now we'll grant the user permissions to upload assets to the bucket. Click the `with-project-docs` user in the table,
-then click the "Permissions" tab, then "Attach User Policy > Custom Policy > Select" and then paste the following
+Now we'll grant the user permissions to upload assets to the bucket. Click the `with-project-docs` user in the table, click the "Permissions" tab, then "Attach User Policy > Custom Policy > Select" and paste the following
 into the textarea, and apply the policy.
     ```json
     {
@@ -49,20 +43,20 @@ into the textarea, and apply the policy.
 
 ## Setup Heroku
 
-Install and configure the [Heroku Toolbelt](https://toolbelt.heroku.com)
+Install and configure the [Heroku Toolbelt](https://toolbelt.heroku.com).
 
-Create the app on Heroku
+Create the app on Heroku:
     ```bash
     $ heroku create project-docs
     ```
 
 ## Mongo
 
-Add a mongo database, in this example we're going to use MongoHQ
+Add a Mongo database, in this example we're going to use MongoHQ:
     ```bash
     $ heroku addons:add mongohq:sandbox
     ```
-We need to add this to the `mongoid.yml` configutation file
+Add this code to the `mongoid.yml` configuration file:
     ```yml
     production:
       uri: <%= ENV['MONGOHQ_URL'] %>
@@ -70,16 +64,15 @@ We need to add this to the `mongoid.yml` configutation file
 
 ## Paperclip
 
-To configure Paperclip to use S3 we need to update the production configutaiton and
-add the fog gem.  Add the following to the `Gemfile`
+To configure Paperclip to use S3 we need to update the production configuration and add the ['fog'](https://github.com/fog/fog) gem.  Add the following to the `Gemfile`:
     ```ruby
     gem 'fog'
     ```
 
-Next we need to update the production config to use set Paperclip to use Fog and
+Next we need to update the production configuration to set Paperclip to use Fog and
 Rails to serve assets from the AWS bucket.
 
-add the following to `config/environments/production.rb`
+Add the following to `config/environments/production.rb`:
     ```ruby
     # Serve assets from S3 bucket
     config.action_controller.asset_host = "//#{ENV['AWS_BUCKET']}.s3.amazonaws.com"
@@ -97,7 +90,7 @@ add the following to `config/environments/production.rb`
     }
     ```
 
-Now we need to add the AWS configuration to Heroku
+Now we need to add the AWS configuration to Heroku via the terminal:
     ```bash
     heroku config:add AWS_ACCESS_KEY_ID='your_key'
     heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
@@ -106,50 +99,46 @@ Now we need to add the AWS configuration to Heroku
 
 ## Asset Sync
 
-We're going to use [Asset Sync](https://github.com/rumblelabs/asset_sync) to the output
-of the Rails Asset Pipeline to AWS. So add the `asset_sync` gem to the `:assets` group
+We're going to use [Asset Sync](https://github.com/rumblelabs/asset_sync) to the output of the Rails Asset Pipeline to AWS. So add the `asset_sync` gem to the `:assets` group of your Gemfile:
     ```ruby
     group :assets do
       gem 'asset_sync'
       ...
     ```
 
-Next configure asset sync with environmental variables
+Next configure asset sync with environmental variables:
     ```bash
     $ heroku config:add FOG_DIRECTORY='with-project-docs'
     $ heroku config:add FOG_PROVIDER='AWS'
     ```
 
-Enable config vars to be available during compliation [user-env-compile](https://devcenter.heroku.com/articles/labs-user-env-compile)
+Enable config vars to be available during compilation [user-env-compile](https://devcenter.heroku.com/articles/labs-user-env-compile)
     ```bash
     $ heroku labs:enable user-env-compile -a project-docs
     ```
 
 ## Application server
 
-We need to specify an application server for Heroku to run the app. Here we're
-going to use [Puma](http://puma.io) with upto 4 threads
+We need to specify an application server for Heroku to run the app. Here we're going to use [Puma](http://puma.io) with up to 4 threads.
 
-Create a `Profile` with the following
+Create a `Profile` with the following:
     ```yaml
     web: bundle exec puma -t 1:4 -b tcp://0.0.0.0:$PORT
     ```
 
-Add the following to `Gemfile`
+Add the following to your `Gemfile`...
     ```ruby
     gem 'puma'
     ```
 
-then run
+...then run:
     ```bash
     $ bundle install
     ```
 
 ## Slices
 
-While Slices resides in a private repo on GitHub, access is provided via an OAuth token. One per app, please.
-
-Follow [this guide](https://gist.github.com/masonforest/4048732) to generate your token and add it to the Gemfile.
+Follow [this guide](https://gist.github.com/masonforest/4048732) to generate your OAuth token and add it to the Gemfile.
 
 ## Deploy
 
@@ -159,8 +148,10 @@ Deploy the app:
 $ git push heroku master
 ```
 
-Seed the starting data:
+Finally, seed the starting data:
 
 ```bash
 $ heroku run rake slices:seed
 ```
+
+Hooray!

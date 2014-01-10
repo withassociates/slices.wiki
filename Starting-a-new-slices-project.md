@@ -1,4 +1,4 @@
-### Starting a new slices project
+### Starting a new Slices project
 
 Follow this [guide](https://github.com/withassociates/slices/wiki/Installation.md)
 first if you don't have MongoDB, ImageMagick and Ruby installed.

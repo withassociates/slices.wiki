@@ -1,10 +1,10 @@
-1. Create a set slice:
+1. Create a set Slice:
 
    ```shell
    rails g slice post_set
    ```
 
-2. Create the placeholder slice (skip this step if it already exists):
+2. Create the placeholder Slice (skip this step if it already exists):
 
    ```shell
    mkdir -p app/slices/placeholder/templates && \
@@ -22,7 +22,7 @@
 
    **NOTE:** Replace `'/blog'` with the path of your set page.
 
-5. Edit the index template, add your Post Set slice to the appropriate container.
+5. Edit the index template, add your Post Set Slice to the appropriate container.
 
-6. Edit the entry template, add the Placeholder slice to the appropriate container(s). 
+6. Edit the entry template, add the Placeholder Slice to the appropriate container(s). 
 

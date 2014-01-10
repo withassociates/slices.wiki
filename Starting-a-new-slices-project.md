@@ -1,35 +1,30 @@
-### Starting a new Slices project
+Slices requires Ruby, MongoDB and ImageMagick. If you don't have them installed, follow this [guide](https://github.com/withassociates/slices/wiki/Installation.md) before beginning.
 
-Follow this [guide](https://github.com/withassociates/slices/wiki/Installation.md)
-first if you don't have MongoDB, ImageMagick and Ruby installed.
+We'll need to checkout the Slices project, install the relevant gems using Bundler and use a Rails template to create the new project:
 
-We'll need to checkout the slices project, install the relevant gems using
-bundler and then use a Rails template to create the new project.
-
-    $ cd ~/Projects     # or where you store git repos
+    $ cd ~/Projects     # or wherever you store git repositories
     $ git clone git@github.com:withassociates/slices.git
     $ cd slices
     $ gem install bundler
     $ bundle install
 
-Or if you have slices already installed
+Or if you have Slices already installed:
 
-    $ cd ~/Projects/slices  # or where you store git repos
+    $ cd ~/Projects/slices  # or wherever you store git repositories
     $ git pull
     $ bundle install
 
-Now we're ready to create the slices project. For this example we're using
-"It's Nice That", with the project name of 'int'.
+Now we're ready to create the Slices project:
 
     $ cd ~/Projects
-    $ rvm use 1.9.3@int --create
     $ gem install rails -v '~> 3.2.0'
-    $ rails new int -JOT -m ~/Projects/slices/lib/generators/templates/slices.rb
+    $ rails new mywebsite -JOT -m ~/Projects/slices/lib/generators/templates/slices.rb
 
-At the end of this process we should have a new slices project with git repository
-created, gems installed, database seeded and ready to run:
+At the end of this process we should have a new Slices project with a git repository created, gems installed, database seeded and ready to run:
 
-    $ cd ~/Projects/int
+    $ cd ~/Projects/mywebsite
     $ foreman start
 
 Visit http://localhost:5000/admin to begin using Slices.
+
+The next step is to create some [slices](https://github.com/withassociates/slices-legacy/wiki/Creating-Slices) - there are more guides in the [Wiki](https://github.com/withassociates/slices/wiki).

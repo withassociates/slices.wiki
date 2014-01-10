@@ -1,3 +1,5 @@
+#### A basic slice
+
 The quickest way to create a slice is to use the generator. In this example
 we're going to create a slice called 'title_body' with a title and body fields.
 

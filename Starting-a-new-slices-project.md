@@ -1,4 +1,4 @@
-Slices requires Ruby, MongoDB and ImageMagick. If you don't have them installed, follow this [guide](https://github.com/withassociates/slices/wiki/Installation.md) before beginning.
+Slices requires Ruby, MongoDB and ImageMagick. If you don't have them installed, follow this [guide](https://github.com/withassociates/slices/wiki/Installation) before beginning.
 
 We'll need to checkout the Slices project, install the relevant gems using Bundler and use a Rails template to create the new project:
 

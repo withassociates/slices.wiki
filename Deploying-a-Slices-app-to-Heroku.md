@@ -54,15 +54,17 @@ Create a free [Heroku](http://www.heroku.com) account and install the [Heroku To
 If you haven't already, create a [Github](http://www.github.com) account. Once you have an account, you can [create a repository](https://github.com/new) for your project by following the instructions.
 
 Once you've committed your Slices site to Github, we'll need to create a Heroku app for the site to reside in:
-
-`heroku create my_website`
+    ```bash
+    heroku create my_website
+    ```
 
 
 ## Mongo
 
 By default, Heroku apps use Postgres databases, while Slices uses a Mongo database. To get our app up and running, we need to configure Heroku slightly to reflect this. Run this command:
-
-`heroku addons:add mongohq:sandbox`
+   ```bash
+    heroku addons:add mongohq:sandbox
+    ```
 
 And add this code to `config/mongoid.yml`:
     ```yml

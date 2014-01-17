@@ -62,7 +62,7 @@ Once you've committed your Slices site to Github, we'll need to create a Heroku 
 ## Mongo
 
 By default, Heroku apps use Postgres databases, while Slices uses a Mongo database. To get our app up and running, we need to configure Heroku slightly to reflect this. Run this command:
-   ```bash
+    ```bash
     heroku addons:add mongohq:sandbox
     ```
 

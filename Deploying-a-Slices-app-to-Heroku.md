@@ -99,7 +99,7 @@ Now we add the Amazon S3 and Asset Sync configuration to Heroku via the terminal
     $ heroku config:add AWS_BUCKET='YOUR-BUCKET-NAME'
     $ heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
     $ heroku config:add FOG_PROVIDER='AWS'
-    $ heroku labs:enable user-env-compile -a my_website
+    $ heroku labs:enable user-env-compile
     ```
 
 ## Deploying

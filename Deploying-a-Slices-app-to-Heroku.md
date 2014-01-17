@@ -4,7 +4,7 @@ Running a Slices app on Heroku requires a few things: an Amazon S3 bucket, a Mon
 
 With Amazon S3 and a couple of gems, we can create an easy-to-maintain asset storage solution. With this setup, any assets you upload to your Slices app will be stored on Amazon S3.
 
-Add these gems to your `Gemfile`:
+Add these gems to your `Gemfile`, then run `bundle install`:
     ```ruby
     gem 'fog'
     gem 'paperclip'

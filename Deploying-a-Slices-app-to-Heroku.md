@@ -55,7 +55,7 @@ If you haven't already, create a [Github](http://www.github.com) account. Once y
 
 Once you've committed your Slices site to Github, we'll need to create a Heroku app for the site to reside in:
     ```bash
-    heroku create my_website
+    $ heroku create my_website
     ```
 
 
@@ -63,7 +63,7 @@ Once you've committed your Slices site to Github, we'll need to create a Heroku 
 
 By default, Heroku apps use Postgres databases, while Slices uses a Mongo database. To get our app up and running, we need to configure Heroku slightly to reflect this. Run this command:
     ```bash
-    heroku addons:add mongohq:sandbox
+    $ heroku addons:add mongohq:sandbox
     ```
 
 And add this code to `config/mongoid.yml`:
@@ -94,24 +94,24 @@ Next, we need to configure Paperclip, which handles assets, to use Fog and Rails
 
 Now we add the Amazon S3 and Asset Sync configuration to Heroku via the terminal. This means our secret key data is not visible to anyone on Github. Again, be sure to replace 'YOUR-BUCKET-NAME' with the name of your bucket, and the other data with the keys we noted down earlier:
     ```bash
-    heroku config:add AWS_ACCESS_KEY_ID='your_key'
-    heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
-    heroku config:add AWS_BUCKET='YOUR-BUCKET-NAME'
-    heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
-    heroku config:add FOG_PROVIDER='AWS'
-    heroku labs:enable user-env-compile -a my_website
+    $ heroku config:add AWS_ACCESS_KEY_ID='your_key'
+    $ heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
+    $ heroku config:add AWS_BUCKET='YOUR-BUCKET-NAME'
+    $ heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
+    $ heroku config:add FOG_PROVIDER='AWS'
+    $ heroku labs:enable user-env-compile -a my_website
     ```
 
 ## Deploying
 
 After all that, we're almost there! All that remains is to deploy the app:
     ```bash
-    git push heroku master
+    $ git push heroku master
     ```
 
 Finally, seed Slices' starting data:
     ```bash
-    heroku run rake slices:seed
+    $ heroku run rake slices:seed
     ```
 
 Awesome! Run `heroku open` to see your website in all its glory, and visit '/admin' to start adding content.

@@ -8,8 +8,8 @@ Add these gems to your `Gemfile`:
     ```ruby
     gem 'fog'
     gem 'paperclip'
-		gem 'asset_sync', group: :assets
-		```
+    gem 'asset_sync', group: :assets
+    ```
 
 We'll need an S3 bucket to store the assets. Visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1) and click "Actions > Create Bucket..."
 
@@ -97,22 +97,22 @@ Now we add the Amazon S3 and Asset Sync configuration to Heroku via the terminal
     heroku config:add AWS_ACCESS_KEY_ID='your_key'
     heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
     heroku config:add AWS_BUCKET='YOUR-BUCKET-NAME'
-		heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
-		heroku config:add FOG_PROVIDER='AWS'
-		heroku labs:enable user-env-compile -a my_website
+    heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
+    heroku config:add FOG_PROVIDER='AWS'
+    heroku labs:enable user-env-compile -a my_website
     ```
 
 ## Deploying
 
 After all that, we're almost there! All that remains is to deploy the app:
-		```bash
-		git push heroku master
-		```
+    ```bash
+    git push heroku master
+    ```
 
 Finally, seed Slices' starting data:
-		```bash
-		heroku run rake slices:seed
-		```
+    ```bash
+    heroku run rake slices:seed
+    ```
 
 Awesome! Run `heroku open` to see your website in all its glory, and visit '/admin' to start adding content.
 

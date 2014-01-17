@@ -14,7 +14,6 @@ Add these gems to your `Gemfile`:
 We'll need an S3 bucket to store the assets. Visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1) and click "Actions > Create Bucket..."
 
 Next, edit the CORS configuration. Select the newly-created bucket and click "Properties > Permissions > Add CORS Configuration". Paste the following XML into the text area:
-
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">

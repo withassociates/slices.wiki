@@ -30,7 +30,6 @@ Next, edit the CORS configuration. Select the newly-created bucket and click "Pr
 Create a user at the [IAM Management Console](https://console.aws.amazon.com/iam/home?#s=Users). Be sure to make a note of your Access Key ID and Secret Access Key - we'll need them later!
 
 Finally, we'll make sure to give the user permission to upload assets to the bucket. Click your bucket's name in the table, click the "Permissions" tab, then "Attach User Policy > Custom Policy > Select" and paste the following into the text area, replacing "YOUR-BUCKET-NAME" with the bucket name you clicked on in the table:
-
     ```json
     {
       "Statement": [

@@ -1,4 +1,4 @@
-Running a Slices app on Heroku requires a few things: an Amazon CloudFront account, a Mongo database, a Github repository and a Heroku app. This involves configuring a few things in different places - but it's a one-time process, and everything will run smoothly once it's done.
+Running a Slices app on Heroku requires a few things: an Amazon CloudFront account, a Mongo database, a Github repository and a Heroku app.
 
 ## Heroku
 

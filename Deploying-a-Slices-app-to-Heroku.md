@@ -43,7 +43,7 @@ And add this code to `config/mongoid.yml`:
 
 ## Deploying
 
-After all that, we're almost there! All that remains is to deploy the app:
+After all that, we're almost there! All that remains is commit your changes to Github and deploy the app:
     ```bash
     $ git push heroku master
     ```

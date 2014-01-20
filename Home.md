@@ -16,4 +16,4 @@ Welcome to the Slices wiki!
 * [Customising the Navbar](https://github.com/withassociates/slices/wiki/Customising-the-Navbar)
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)
 * [Testing Emails in Development](https://github.com/withassociates/slices/wiki/Testing-Emails-in-Development)
-* [Running a Slices app on Heroku](https://github.com/withassociates/slices/wiki/Deploying-a-Slices-app-to-Heroku)
+* [Deploying a Slices app to Heroku](https://github.com/withassociates/slices/wiki/Deploying-a-Slices-app-to-Heroku)

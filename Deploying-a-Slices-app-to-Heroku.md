@@ -1,5 +1,7 @@
 Running a Slices app on Heroku requires a few things: an Amazon CloudFront account, a Mongo database, a Github repository and a Heroku app.
 
+Make sure when you run `rails g slices:install --heroku` when you install Slices into your app.
+
 ## Heroku
 
 Create a free [Heroku](http://www.heroku.com) account and install the [Heroku Toolbelt](https://toolbelt.heroku.com/).

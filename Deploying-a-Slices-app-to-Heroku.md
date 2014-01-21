@@ -21,7 +21,7 @@ Create an [Amazon Web Services](http://aws.amazon.com/) account and visit the Cl
 
 Once you're logged in, click 'Create distribution', and select 'Web' as the delivery method.
 
-In the 'Origin Domain Name' field, enter the Heroku address you create in the previous step; in the example above, that would be http://mywebsite.herokuapp.com. Substitute 'mywebsite' for your Heroku app's name and click 'Create Distribution'.
+In the 'Origin Domain Name' field, enter the Heroku address you create in the previous step; in the example above, that would be mywebsite.herokuapp.com. Substitute 'mywebsite' for your Heroku app's name and click 'Create Distribution'.
 
 The Distribution will take about 10-15 minutes for Amazon to set up, but once it has, you can configure your Rails app to use it. In `config/environments/production.rb`, there is a commented-out line beginning 'config.action_controller.asset_host'. Copy the 'Domain Name' field of your distribution, un-comment the asset_host line and set it to your CloudFront Domain Name.
     ```ruby

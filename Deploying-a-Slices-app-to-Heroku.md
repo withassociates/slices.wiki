@@ -9,7 +9,7 @@ Create a free [Heroku](http://www.heroku.com) account and install the [Heroku To
 If you haven't already, create a [Github](http://www.github.com) account. Once you have an account, you can [create a repository](https://github.com/new) for your project by following the instructions.
 
 Once you've committed your Slices site to Github, we'll need to create a Heroku app for the site to reside in:
-    ```bash
+    ```
     $ heroku create mywebsite
     ```
 

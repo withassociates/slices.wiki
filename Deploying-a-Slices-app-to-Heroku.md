@@ -1,4 +1,4 @@
-Running a Slices app on Heroku requires a few things: an Amazon CloudFront account, a Mongo database, a Github repository and a Heroku app.
+Running a Slices app on Heroku requires a few things: an Amazon S3 bucket, a Mongo database, a Github repository and a Heroku app.
 
 Make sure when you run `rails g slices:install --heroku` when you install Slices into your app.
 
@@ -13,22 +13,80 @@ Once you've committed your Slices site to Github, we'll need to create a Heroku 
     $ heroku create mywebsite
     ```
 
-## CloudFront
+## Amazon S3
 
-CloudFront allows us to manage and serve assets like images, stylesheets and Javascript files through an optimised server. This will speed up your site and cut down on configuration.
-
-Create an [Amazon Web Services](http://aws.amazon.com/) account and visit the CloudFront [control panel](https://console.aws.amazon.com/cloudfront/home).
-
-Once you're logged in, click 'Create distribution', and select 'Web' as the delivery method.
-
-In the 'Origin Domain Name' field, enter the Heroku address you create in the previous step; in the example above, that would be mywebsite.herokuapp.com. Substitute 'mywebsite' for your Heroku app's name and click 'Create Distribution'.
-
-The Distribution will take about 10-15 minutes for Amazon to set up, but once it has, you can configure your Rails app to use it. In `config/environments/production.rb`, there is a commented-out line beginning 'config.action_controller.asset_host'. Copy the 'Domain Name' field of your distribution, un-comment the asset_host line and set it to your CloudFront Domain Name.
+Add these gems to your `Gemfile`, then run `bundle install`:
     ```ruby
-    config.action_controller.asset_host = '<DOMAIN NAME>.cloudfront.net'
+    gem 'fog'
+    gem 'paperclip'
+    gem 'asset_sync', group: :assets
     ```
 
-That's all it takes to get CloudFront up and running!
+We'll need an S3 bucket to store the assets. Visit the [S3 Console](https://console.aws.amazon.com/s3/home?region=us-east-1) and click "Actions > Create Bucket..."
+
+Next, edit the CORS configuration. Select the newly-created bucket and click "Properties > Permissions > Add CORS Configuration". Paste the following XML into the text area:
+
+    ```xml
+    <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+    <CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>POST</AllowedMethod>
+    <AllowedMethod>PUT</AllowedMethod>
+    <AllowedMethod>GET</AllowedMethod>
+    <AllowedHeader>*</AllowedHeader>
+    </CORSRule>
+    </CORSConfiguration>
+    ```
+Create a user at the [IAM Management Console](https://console.aws.amazon.com/iam/home?#s=Users). Be sure to make a note of your Access Key ID and Secret Access Key - we'll need them later!
+
+Finally, we'll make sure to give the user permission to upload assets to the bucket. Click your bucket's name in the table, click the "Permissions" tab, then "Attach User Policy > Custom Policy > Select" and paste the following into the text area, replacing "YOUR-BUCKET-NAME" with the bucket name you clicked on in the table:
+
+    ```json
+    {
+    "Statement": [
+    {
+    "Action": [
+    "s3:*"
+    ],
+    "Effect": "Allow",
+    "Resource": [
+    "arn:aws:s3:::YOUR-BUCKET-NAME",
+    "arn:aws:s3:::YOUR-BUCKET-NAME/*"
+    ]
+    }
+    ]
+    }
+    ```
+
+## Paperclip and Fog
+
+Next, we need to configure Paperclip, which handles assets, to use Fog and Rails to work with the Amazon S3 bucket. Add the following to `config/environments/production.rb`:
+    ```ruby
+    # Serve assets from S3 bucket
+    config.action_controller.asset_host = "//#{ENV['AWS_BUCKET']}.s3.amazonaws.com"
+    
+    # Amazon S3 settings for Paperclip uploads
+    config.paperclip_defaults = {
+    :storage => :fog,
+    :fog_directory => ENV['AWS_BUCKET'],
+    :fog_public => true,
+    :fog_credentials => {
+    :provider => 'AWS',
+    :aws_access_key_id => ENV['AWS_ACCESS_KEY_ID'],
+    :aws_secret_access_key => ENV['AWS_SECRET_ACCESS_KEY'],
+    }
+    }
+    ```
+
+Now we add the Amazon S3 and Asset Sync configuration to Heroku via the terminal. This means our secret key data is not visible to anyone on Github. Again, be sure to replace 'YOUR-BUCKET-NAME' with the name of your bucket, and the other data with the keys we noted down earlier:
+    ```bash
+    $ heroku config:add AWS_ACCESS_KEY_ID='your_key'
+    $ heroku config:add AWS_SECRET_ACCESS_KEY='your_secret'
+    $ heroku config:add AWS_BUCKET='YOUR-BUCKET-NAME'
+    $ heroku config:add FOG_DIRECTORY='YOUR-BUCKET-NAME'
+    $ heroku config:add FOG_PROVIDER='AWS'
+    $ heroku labs:enable user-env-compile
+    ```
 
 ## Mongo
 

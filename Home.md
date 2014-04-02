@@ -17,3 +17,4 @@ Welcome to the Slices wiki!
 * [Snippets](https://github.com/withassociates/slices/wiki/Snippets)
 * [Testing Emails in Development](https://github.com/withassociates/slices/wiki/Testing-Emails-in-Development)
 * [Deploying a Slices app to Heroku](https://github.com/withassociates/slices/wiki/Deploying-a-Slices-app-to-Heroku)
+* [Adding Admin controllers](https://github.com/withassociates/slices/wiki/Adding-Admin-Controllers)

@@ -5,6 +5,7 @@ Welcome to the Slices wiki!
 * [Starting a Slices project](https://github.com/withassociates/slices/wiki/Starting-a-new-Slices-project)
 * [Creating Slices](https://github.com/withassociates/slices/wiki/Creating-Slices)
 * [Creating Sets](https://github.com/withassociates/slices/wiki/Creating-Sets)
+* [Defining a Set’s Ordering](/withassociates/slices/wiki/Defining-a-Set’s-Ordering)
 * [Using the TextField Helper](https://github.com/withassociates/slices/wiki/Using-The-TextField-Helper)
 * [Using the TokenField Helper](https://github.com/withassociates/slices/wiki/Using-the-TokenField-Helper)
 * [Using the DateField Helper](https://github.com/withassociates/slices/wiki/Using-the-DateField-Helper)

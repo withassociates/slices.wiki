@@ -19,3 +19,4 @@ Welcome to the Slices wiki!
 * [Testing Emails in Development](https://github.com/withassociates/slices/wiki/Testing-Emails-in-Development)
 * [Deploying a Slices app to Heroku](https://github.com/withassociates/slices/wiki/Deploying-a-Slices-app-to-Heroku)
 * [Adding Admin controllers](https://github.com/withassociates/slices/wiki/Adding-Admin-Controllers)
+* [Upgrading to slices v2.0](https://github.com/withassociates/slices/wiki/Upgrading-to-slices-v2)

@@ -27,13 +27,13 @@ We'll need an S3 bucket to store the assets. Visit the [S3 Console](https://cons
 Next, edit the CORS configuration. Select the newly-created bucket and click "Properties > Permissions > Add CORS Configuration". Paste the following XML into the text area:
 ```xml
 <CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-<CORSRule>
-<AllowedOrigin>*</AllowedOrigin>
-<AllowedMethod>POST</AllowedMethod>
-<AllowedMethod>PUT</AllowedMethod>
-<AllowedMethod>GET</AllowedMethod>
-<AllowedHeader>*</AllowedHeader>
-</CORSRule>
+  <CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>POST</AllowedMethod>
+    <AllowedMethod>PUT</AllowedMethod>
+    <AllowedMethod>GET</AllowedMethod>
+    <AllowedHeader>*</AllowedHeader>
+  </CORSRule>
 </CORSConfiguration>
 ```
 

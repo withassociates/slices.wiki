@@ -1,3 +1,5 @@
+**Note: Slices sites cannot currently be deployed on Heroku's free tier.**
+
 Running a Slices app on Heroku requires a few things: an Amazon S3 bucket, a Mongo database, a Github repository and a Heroku app.
 
 Make sure when you run `rails g slices:install --heroku` when you install Slices into your app.
@@ -90,15 +92,15 @@ $ heroku labs:enable user-env-compile
 
 ## Mongo
 
-By default, Heroku apps use Postgres databases, while Slices uses a Mongo database. To get our app up and running, we need to configure Heroku slightly to reflect this. Run this command:
+By default, Heroku apps use Postgres databases, while Slices uses a Mongo database. To get our app up and running, we need to configure Heroku slightly to reflect this, by adding the MongoLab add-on. Please note that Slices requires a paid tier of MongoLab, coming in at at least $18 per month. Run this command:
 ```bash
-$ heroku addons:add mongohq:sandbox
+$ heroku addons:create mongolab:shared-cluster-1
 ```
 
 And add this code to `config/mongoid.yml`:
 ```yml
 production:
-    uri: <%= ENV['MONGOHQ_URL'] %>
+    uri: <%= ENV['MONGOLAB_URI'] %>
 ```
 
 ## Deploying

@@ -1,24 +1,23 @@
 Slices requires Ruby, MongoDB and ImageMagick. If you don't have them installed, follow this [guide](https://github.com/withassociates/slices/wiki/Installation) before beginning.
 
-We'll need to checkout the Slices project, install the relevant gems using Bundler and use a Rails template to create the new project:
+We'll need to create a Rails project:
 
     $ cd ~/Projects     # or wherever you store git repositories
-    $ git clone git@github.com:withassociates/slices.git
-    $ cd slices
-    $ gem install bundler
-    $ bundle install
-
-Or if you have Slices already installed:
-
-    $ cd ~/Projects/slices  # or wherever you store git repositories
-    $ git pull
-    $ bundle install
-
-Now we're ready to create the Slices project:
-
-    $ cd ~/Projects
     $ gem install rails -v '~> 3.2.0'
-    $ rails _3.2.19_ new mywebsite -JOT -m ~/Projects/slices/lib/generators/templates/slices.rb
+    $ rails _3.2.19_ new mywebsite -JOT
+    $ cd mywebsite
+
+Then, install the Slices gem. Add this line to your Gemfile:
+```
+gem 'slices'
+```
+
+And run `bundle install`.
+
+Run this command to install Slices, and follow the instructions:
+```
+rails generate slices:install
+```
 
 At the end of this process we should have a new Slices project with a git repository created, gems installed, database seeded and ready to run:
 

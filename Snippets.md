@@ -10,7 +10,7 @@ To enable Snippets, add the following to `config/initializers/slices.rb`
 
 Enter into the Rails console and create a new snippet:
 
-    $ Snippet.create(key: 'en.my_snippet')
+    $ Snippet.create(key: 'my_snippet')
 
 This will now be editable under the 'Snippets' tab of the Slices admin panel.
 

@@ -2,7 +2,7 @@ Token fields are useful for managing data such as tags and categories. By defaul
 
 ```ruby
 class MyPage < Page
-  field :categories, :type => Array
+  field :categories, type: Array
 end
 ```
 
@@ -20,14 +20,14 @@ If you'd like to provide pre-defined options for the user, you’ll need to expo
 
 ```ruby
 class MyPage < Page
-  field :categories, :type => Array
+  field :categories, type: Array
 
   def self.available_categories
     MyPage.all.distinct :categories
   end
 
   def as_json options = {}
-    super(options).merge :available_categories => MyPage.available_categories
+    super(options).merge available_categories: MyPage.available_categories
   end
 end
 ```
@@ -44,14 +44,14 @@ If your field is only intended to store a single string, you can set the `singul
 
 ```ruby
 class MyPage < Page
-  field :author, :type => String
+  field :author, type: String
 
   def self.available_authors
     all.distinct :author
   end
 
   def as_json options = {}
-    super(options).merge :available_authors => MyPage.available_authors
+    super(options).merge available_authors: MyPage.available_authors
   end
 end
 ```

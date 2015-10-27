@@ -6,6 +6,8 @@ The quickest way to create a Slice is to use the generator. In this example we'r
 
 The syntax is field_name:field_type.
 
+This command will create a new folder called 'title_body' within `apps/slices`, containing the required Ruby file, the Handlebars templates for the Admin view, and the HTML for the front-end.
+
 #### Slice Field Types
 
     Field Type   | Best for               | HTML Control

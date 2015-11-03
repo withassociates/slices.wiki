@@ -22,7 +22,7 @@ rails generate slices:install
 At the end of this process we should have a new Slices project with a git repository created, gems installed, database seeded and ready to run:
 
     $ cd ~/Projects/mywebsite
-    $ foreman start
+    $ rails server
 
 Visit http://localhost:5000/admin to begin using Slices.
 

@@ -36,7 +36,7 @@ end
 **PROS:** Only affects entries admin UI and default set rendering.  
 **CONS:** Inflexible. Non-obvious.
 
-### 2. Use dynamic `sort_field` and `sort_direction` on the set slice
+### 3. Use dynamic `sort_field` and `sort_direction` on the set slice
 
 `sort_field` and `sort_direction` are fields, so we can give administrators control over them on a set-by-set basis.
 
